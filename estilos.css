@@ -1,0 +1,37 @@
+body {
+    font-family: Arial, sans-serif;
+    padding: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* une los bordes dobles */
+}
+
+th, td {
+    border: 1px solid #555;
+    padding: 8px;
+}
+
+th {
+    background-color: #babfc4;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box; /* para que no se salga de la celda */
+    font-size: 16px;
+}
+.encabezado {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.tabla-scroll {
+    overflow-x: auto; /* aparece la barra si no entra */
+}
+
+.tabla-scroll table {
+    min-width: 700px; /* evita que las columnas se aplasten */
+}

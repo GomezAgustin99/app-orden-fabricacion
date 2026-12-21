@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grasas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<h1>Orden de fabricación</h1>
+<div class="encabezado">
+    <label>Producto <input></label>
+    <label>Código <input></label>
+    <label>Partida <input></label>
+    <label>Cantidad (kg) <input type="number"></label>
+    <label>Litros <input type="number"></label>
+    <label>Fecha <input type="date"></label>
+    <label>Tanque <input type="number"></label>
+</div>
+
+<div class="tabla-scroll">
+    <table id="receta">
+        <tr><th>Código</th><th>Descripción</th><th>% Peso</th><th>Lote</th>
+            <th>Litros</th><th>Peso (kg)</th><th>Carga real</th><th>Ajuste</th></tr>
+    </table>
+</div>
+
+<h2>Laboratorio</h2>
+<div class="tabla-scroll">
+    <table id="laboratorio">
+        <tr><th>Ensayo</th><th>Rango</th><th>Resultado 1</th><th>Resultado 2</th><th>Resultado 3</th></tr>
+    </table>
+</div>
+
+<h2>Firmas</h2>
+<div class="encabezado">
+    <label>Emisor <input></label>
+    <label>Verificó <input></label>
+    <label>Operario <input></label>
+    <label>Aprobación <input></label>
+    <label>Fecha de aprobación <input type="date"></label>
+</div>
+<label>Observaciones <input></label>
+
+<p><button onclick="calcularTotal()">Calcular total</button>
+<button onclick="guardar()">Guardar</button></p>
+<p id="total"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="receta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
