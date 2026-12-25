@@ -1,6 +1,6 @@
 const db = supabase.createClient(
     "https://pyqpkuxjkhduvmqanmol.supabase.co",
-    "Francisco011217@as"
+    "sb_publishable_5ZFhj5_Bhl2zPZ_08TRnGg_DmWz3uYF"
 );
 
 function calcularTotal() {
