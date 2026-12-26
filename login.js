@@ -1,11 +1,11 @@
 async function mostrarPantalla() {
-  const { data: { session } } = await supabaseClient.auth.getSession();
+  const { data: { session } } = await db.auth.getSession();
 
   document.getElementById('login').hidden = !!session;
   document.getElementById('contenido').hidden = !session;
   if (!session) return;
 
-  const { data, error } = await supabaseClient
+  const { data, error } = await db
     .from('perfiles')
     .select('rol')
     .eq('id', session.user.id)
@@ -16,7 +16,7 @@ async function mostrarPantalla() {
 }
 
 document.getElementById('entrar').addEventListener('click', async () => {
-  const { error } = await supabaseClient.auth.signInWithPassword({
+  const { error } = await db.auth.signInWithPassword({
     email: document.getElementById('email').value,
     password: document.getElementById('clave').value
   });
@@ -26,7 +26,7 @@ document.getElementById('entrar').addEventListener('click', async () => {
 });
 
 document.getElementById('salir').addEventListener('click', async () => {
-  await supabaseClient.auth.signOut();
+  await db.auth.signOut();
   location.reload();
 });
 
